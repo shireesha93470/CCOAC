@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us - CCOAC</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+<style>
+
+/* ============================================
+   DESIGN TOKENS — civic-ledger / stamped
+   identity, shared across CCOAC pages.
+   ============================================ */
+:root {
+  --ink:        #16233F;
+  --ink-soft:   #3B4A6B;
+  --charcoal:   #2A2A28;
+  --paper:      #F3F1EA;
+  --card:       #FFFFFF;
+  --marigold:   #E2992F;
+  --marigold-dark: #B8791E;
+  --seal:       #A23A2E;
+  --teal:       #0F5C56;
+  --line:       rgba(22,35,63,0.14);
+  --line-soft:  rgba(22,35,63,0.08);
+
+  --font-display: 'Fraunces', serif;
+  --font-body: 'IBM Plex Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--font-body);
+}
+
+body {
+  background: var(--paper);
+  color: var(--charcoal);
+}
+
+a { color: inherit; }
+
+::selection {
+  background: var(--marigold);
+  color: var(--ink);
+}
+
+a:focus-visible,
+button:focus-visible,
+[onclick]:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+
+/* ============================================
+   NAVBAR
+   ============================================ */
+.navbar {
+  position: fixed;
+  width: 100%;
+  z-index: 1000;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 70px;
+
+  background: rgba(243,241,234,0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+
+.logo-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--marigold-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--card);
+  flex-shrink: 0;
+}
+
+.logo-mark img {
+  width: 26px;
+  height: 26px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.navbar ul {
+  display: flex;
+  gap: 34px;
+  list-style: none;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  padding-bottom: 4px;
+  border-bottom: 1.5px solid transparent;
+  transition: 0.25s;
+}
+
+.navbar a:hover {
+  color: var(--ink);
+  border-bottom-color: var(--marigold);
+}
+
+/* ============================================
+   HERO
+   ============================================ */
+.hero {
+  position: relative;
+  min-height: 300px;
+  background: var(--ink);
+  background-image:
+    linear-gradient(180deg, rgba(22,35,63,0.0) 0%, rgba(22,35,63,0.55) 100%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 34px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 34px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #F3F1EA;
+  padding: 118px 20px 60px;
+  overflow: hidden;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--marigold);
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: 58px;
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.hero-stamp {
+  position: absolute;
+  top: 34px;
+  right: 60px;
+  width: 88px;
+  height: 88px;
+  border: 1.5px dashed rgba(226,153,47,0.65);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-9deg);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--marigold);
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* ============================================
+   PERFORATION SEAM — signature tear-off motif
+   ============================================ */
+.perforation {
+  height: 22px;
+  width: 100%;
+}
+
+.perforation.on-paper {
+  background: var(--paper);
+  background-image: radial-gradient(circle, var(--ink) 0 5px, transparent 5.5px);
+  background-size: 26px 26px;
+  background-position: center;
+  background-repeat: repeat-x;
+  opacity: 0.9;
+}
+
+/* ============================================
+   SUB HEADING
+   ============================================ */
+.sub-section {
+  padding: 50px 20px 10px;
+  text-align: center;
+}
+
+.sub-eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 12px;
+}
+
+.sub-section h2 {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ============================================
+   IMAGES
+   ============================================ */
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.image-section {
+  padding: 44px 0 60px;
+}
+
+.image-wrapper {
+  display: flex;
+  gap: 28px;
+}
+
+.image-container {
+  flex: 1;
+  border: 1px solid var(--line);
+  padding: 8px;
+  background: var(--card);
+  position: relative;
+}
+
+.image-container img {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(12%);
+}
+
+.image-container .cap {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  padding: 10px 6px 2px;
+}
+
+/* ============================================
+   ABOUT TEXT
+   ============================================ */
+.about-text {
+  max-width: 800px;
+  margin: 20px auto 60px;
+  padding: 0 20px;
+  border-left: 3px solid var(--marigold);
+}
+
+.about-text span.drop {
+  font-family: var(--font-display);
+  font-size: 62px;
+  line-height: 0.65;
+  font-weight: 600;
+  color: var(--ink);
+  float: left;
+  margin: 10px 8px 0 4px;
+}
+
+.about-text p {
+  font-size: 18px;
+  line-height: 1.9;
+  margin-bottom: 22px;
+  color: var(--ink-soft);
+  padding-left: 30px;
+}
+
+.about-text p:first-of-type {
+  padding-left: 0;
+}
+
+/* ============================================
+   INNOVATORS
+   ============================================ */
+.innovators {
+  padding: 30px 20px 90px;
+  text-align: center;
+  background: var(--card);
+}
+
+.innovators-eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 12px;
+}
+
+.innovators h2 {
+  font-size: 32px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin-bottom: 46px;
+  color: var(--ink);
+}
+
+.innovators-wrapper {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  flex-wrap: wrap;
+}
+
+.person {
+  text-align: left;
+  width: 280px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  transition: 0.25s;
+}
+
+.person:hover {
+  border-color: var(--marigold);
+  transform: translateY(-6px);
+}
+
+.person .img-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.person img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(15%);
+}
+
+.person .role-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: var(--ink);
+  color: var(--marigold);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 4px 9px;
+}
+
+.person .info {
+  padding: 16px 18px 20px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.person h3 {
+  font-family: var(--font-body);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.person p {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer-hero {
+  background: var(--ink);
+  color: #F3F1EA;
+  padding: 70px 20px 60px;
+  text-align: center;
+}
+
+.footer-seal {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--marigold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--marigold);
+  text-align: center;
+  line-height: 1.4;
+}
+
+.contact-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  color: #F3F1EA;
+}
+
+.contact-numbers {
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.03em;
+  color: rgba(243,241,234,0.8);
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.social-icons a {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(243,241,234,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.25s;
+}
+
+.social-icons a:hover {
+  border-color: var(--marigold);
+  background: rgba(226,153,47,0.1);
+}
+
+.social-icons a img {
+  width: 18px;
+  filter: brightness(0) invert(1);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 900px) {
+  .navbar { padding: 14px 24px; }
+  .navbar ul { gap: 18px; }
+  .hero-stamp { display: none; }
+}
+
+@media (max-width: 768px) {
+  .navbar ul { gap: 12px; }
+  .navbar a { font-size: 10.5px; }
+
+  .hero h1 { font-size: 40px; }
+
+  .image-wrapper { flex-direction: column; }
+
+  .about-text { border-left: none; padding-left: 20px; }
+  .about-text p { padding-left: 0; }
+
+  .innovators h2 { font-size: 27px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+  <div class="logo">
+    <span class="logo-mark"><img src="Logo.jpeg" alt="CCOAC logo"></span>
+    CCOAC
+  </div>
+
+  <ul>
+    <li><a href="Home_Page.html">Home</a></li>
+    <li><a href="About_Us.html">About</a></li>
+    <li><a href="Services.html">Services</a></li>
+    <li><a href="Testimonials.html">Testimonials</a></li>
+    <li><a href="ContactUs.html">Contact</a></li>
+  </ul>
+</header>
+
+<section class="hero">
+  
+  <h1>Our Journey</h1>
+</section>
+
+<div class="perforation on-paper"></div>
+
+<section class="sub-section">
+  <span class="sub-eyebrow">Origins</span>
+  <h2>How It All Started</h2>
+</section>
+
+<section class="image-section">
+  <div class="container">
+    <div class="image-wrapper">
+      <div class="image-container">
+        <img src="https://live.staticflickr.com/2821/11392783794_7b00a2bbb0_h.jpg" alt="Early days of the initiative">
+        <p class="cap">2020 — the first year</p>
+      </div>
+      <div class="image-container">
+        <img src="https://cdn.pixabay.com/photo/2019/03/02/11/23/startup-4029671_1280.jpg" alt="Building the team">
+        <p class="cap">Building what came next</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-text">
+  <p><span class="drop">C</span>yber Cafe on a Call was born during the challenging times of the COVID-19 pandemic in 2020. It all began with a casual evening discussion over pakodas between two friends, Nishant and Namrata, both fresh graduates from the University of Delhi. As the world came to a standstill and people struggled to access basic services, especially government-to-citizen services, Nishant and Namrata saw an opportunity to help.</p>
+  <p>What started as a small initiative to address the pressing needs of a couple of customers per month has now grown exponentially. In the early days, we started with few customers, but with a professional approach and commitment, our customer base rapidly expanded. Today, we are proud to have assisted over 6,500 customers, making government services accessible and hassle-free.</p>
+  <p>Our mission remains simple: solving people's problems and making their lives easier. While it's true that our clients can often handle these tasks on their own, the reality is they don't have the time. That's where we come in — offering convenience, accuracy, and peace of mind. Our journey is far from over, and we are committed to reaching every corner and continuing to provide efficient, reliable solutions for all.</p>
+</section>
+
+<section class="innovators">
+  <span class="innovators-eyebrow">The team</span>
+  <h2>The Innovators Behind Us</h2>
+
+  <div class="innovators-wrapper">
+    <div class="person">
+      <div class="img-wrap">
+        <span class="role-tag">Founder</span>
+        <img src="https://lh3.googleusercontent.com/sitesv/APaQ0SScQg0VausIe5iidVgH5WDYWcuz7d95rtKBj6chesItslQOlY4yP3n2sBnoC6-6g8xdBVYqdKNR_7LyCMxbsEqSJjGjMggmarzZQ07JfbCOa75kTYpqKOAj_YqGUaeQ9k6IpPmUGvC6-FRm_7qFlq1YFHGnDmzZ_n9Z1vonl7R0Aaf-tfTbug_duob4Z0ETzjyvkjeHroPqQ4C4a8AfSvPodZfLr14IWyA8tVM=w1280" alt="Namrata, Founder">
+      </div>
+      <div class="info">
+        <h3>Namrata</h3>
+        <p>Founder</p>
+      </div>
+    </div>
+
+    <div class="person">
+      <div class="img-wrap">
+        <span class="role-tag">Co-Founder</span>
+        <img src="https://lh3.googleusercontent.com/sitesv/APaQ0STizKs07pFLextu8InF9tc9UIduNiK-n5hdSMweop9jFXjV4oH1wKU5CWGqddzivwBJ55xB3jTmpU3XbQEJ2pLoJT-kYVL3gMUsFIoOGo0V1Uebs2fHOnMjXJflb2kF5oZkPNMMqN4wOMpacINzDhtqPiFAoG3HxxdbEkiFG0qEGhaFcSWpsK3UUEXTMg82er2uB3tV134oDlU8wFLHy4-SfmZYYverca7mPs0=w1280" alt="Nishant Ranjan, Co-Founder">
+      </div>
+      <div class="info">
+        <h3>Nishant Ranjan</h3>
+        <p>Co-Founder</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="footer-hero">
+  
+  <h2 class="contact-title">Looking Forward to Connecting with You!</h2>
+  <p class="contact-numbers">+91-7349063236 &nbsp;·&nbsp; +91-7761943236</p>
+
+  <div class="social-icons">
+    <a href="#" aria-label="WhatsApp"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/whatsapp.svg"></a>
+    <a href="#" aria-label="Instagram"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg"></a>
+    <a href="#" aria-label="Facebook"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/facebook.svg"></a>
+    <a href="#" aria-label="Google"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/google.svg"></a>
+    <a href="#" aria-label="Email"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/gmail.svg"></a>
+  </div>
+</section>
+
+</body>
+</html>
