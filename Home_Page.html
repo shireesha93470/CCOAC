@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cyber Cafe On A Call</title>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+<style>
+
+/* ============================================
+   DESIGN TOKENS — same civic-ledger / stamped
+   identity used across CCOAC pages.
+   ============================================ */
+:root {
+  --ink:        #16233F;
+  --ink-soft:   #3B4A6B;
+  --charcoal:   #2A2A28;
+  --paper:      #F3F1EA;
+  --card:       #FFFFFF;
+  --marigold:   #E2992F;
+  --marigold-dark: #B8791E;
+  --seal:       #A23A2E;
+  --teal:       #0F5C56;
+  --line:       rgba(22,35,63,0.14);
+  --line-soft:  rgba(22,35,63,0.08);
+
+  --font-display: 'Fraunces', serif;
+  --font-body: 'IBM Plex Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--font-body);
+}
+
+body {
+  background: var(--paper);
+  color: var(--charcoal);
+}
+
+a { color: inherit; }
+
+::selection {
+  background: var(--marigold);
+  color: var(--ink);
+}
+
+a:focus-visible,
+button:focus-visible,
+[onclick]:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+
+/* ============================================
+   NAVBAR
+   ============================================ */
+.navbar {
+  position: fixed;
+  width: 100%;
+  z-index: 1000;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 70px;
+
+  background: rgba(243,241,234,0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+
+.logo-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--marigold-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--card);
+  flex-shrink: 0;
+}
+
+.logo-mark img {
+  width: 26px;
+  height: 26px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.navbar ul {
+  display: flex;
+  gap: 34px;
+  list-style: none;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  padding-bottom: 4px;
+  border-bottom: 1.5px solid transparent;
+  transition: 0.25s;
+}
+
+.navbar a:hover {
+  color: var(--ink);
+  border-bottom-color: var(--marigold);
+}
+
+/* ============================================
+   HERO
+   ============================================ */
+.hero-top {
+  position: relative;
+  min-height: 340px;
+  background: var(--ink);
+  background-image:
+    linear-gradient(180deg, rgba(22,35,63,0.0) 0%, rgba(22,35,63,0.55) 100%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 34px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 34px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #F3F1EA;
+  padding: 130px 20px 70px;
+  overflow: hidden;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--marigold);
+  margin-bottom: 18px;
+}
+
+.hero-top h1 {
+  font-family: var(--font-display);
+  font-size: 58px;
+  font-weight: 600;
+  line-height: 1.08;
+}
+
+.hero-top p {
+  margin-top: 18px;
+  max-width: 520px;
+  font-size: 17px;
+  font-style: italic;
+  color: rgba(243,241,234,0.8);
+  line-height: 1.6;
+}
+
+.hero-stamp {
+  position: absolute;
+  top: 38px;
+  right: 60px;
+  width: 92px;
+  height: 92px;
+  border: 1.5px dashed rgba(226,153,47,0.65);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-9deg);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--marigold);
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* ============================================
+   PERFORATION SEAM — signature tear-off motif
+   ============================================ */
+.perforation {
+  height: 22px;
+  width: 100%;
+}
+
+.perforation.on-paper {
+  background: var(--paper);
+  background-image: radial-gradient(circle, var(--ink) 0 5px, transparent 5.5px);
+  background-size: 26px 26px;
+  background-position: center;
+  background-repeat: repeat-x;
+  opacity: 0.9;
+}
+
+/* ============================================
+   CTA
+   ============================================ */
+.cta {
+  text-align: center;
+  padding: 70px 20px 60px;
+  background: var(--paper);
+}
+
+.cta h2 {
+  margin-bottom: 26px;
+  font-family: var(--font-display);
+  font-size: 27px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.btn {
+  display: inline-block;
+  background: var(--marigold);
+  border: none;
+  padding: 15px 54px;
+  color: var(--ink);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn:hover {
+  background: var(--marigold-dark);
+  color: #F3F1EA;
+  transform: translateY(-2px);
+}
+
+/* ============================================
+   SERVICES
+   ============================================ */
+.services {
+  padding-bottom: 90px;
+  background: var(--paper);
+}
+
+.services-header {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.services-eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 12px;
+}
+
+.services-header h2 {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.service-container {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  padding: 46px 40px 0;
+  flex-wrap: wrap;
+}
+
+.service-card {
+  width: 280px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  background: var(--card);
+  text-align: left;
+  transition: 0.25s;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--marigold);
+}
+
+.service-card .img-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(15%);
+}
+
+.service-card .index-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: var(--ink);
+  color: var(--marigold);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  padding: 4px 9px;
+}
+
+.service-card h3 {
+  padding: 18px 18px 20px;
+  font-family: var(--font-body);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--ink);
+  border-top: 1px solid var(--line-soft);
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer-hero {
+  background: var(--ink);
+  color: #F3F1EA;
+  padding: 70px 20px 60px;
+}
+
+.footer-content {
+  max-width: 900px;
+  margin: auto;
+  text-align: center;
+}
+
+.footer-seal {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 26px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--marigold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--marigold);
+  text-align: center;
+  line-height: 1.4;
+}
+
+.footer-content p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: rgba(243,241,234,0.75);
+  margin-bottom: 6px;
+}
+
+.quote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 21px;
+  color: #F3F1EA;
+  margin-top: 22px;
+}
+
+.full-width-line {
+  border: none;
+  border-top: 1px dashed rgba(243,241,234,0.3);
+  margin: 34px 0;
+}
+
+.contact-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  color: #F3F1EA;
+}
+
+.contact-numbers {
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.03em;
+  color: rgba(243,241,234,0.8);
+}
+
+/* SOCIAL */
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.social-icons a {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(243,241,234,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.25s;
+}
+
+.social-icons a:hover {
+  border-color: var(--marigold);
+  background: rgba(226,153,47,0.1);
+}
+
+.social-icons a img {
+  width: 18px;
+  filter: brightness(0) invert(1);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 900px) {
+  .navbar { padding: 14px 24px; }
+  .navbar ul { gap: 18px; }
+  .hero-stamp { display: none; }
+}
+
+@media (max-width: 768px) {
+  .navbar ul { gap: 12px; }
+  .navbar a { font-size: 10.5px; }
+
+  .hero-top h1 { font-size: 40px; }
+  .hero-top { padding: 120px 20px 60px; }
+
+  .service-card {
+    width: 100%;
+    max-width: 320px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="logo">
+    <span class="logo-mark"><img src="Logo.jpeg" alt="CCOAC logo"></span>
+    CCOAC
+  </div>
+
+  <ul>
+    <li><a href="Home_Page.html">Home</a></li>
+    <li><a href="About_Us.html">About</a></li>
+    <li><a href="Services.html">Services</a></li>
+    <li><a href="Testimonials.html">Testimonials</a></li>
+    <li><a href="ContactUs.html">Contact</a></li>
+  </ul>
+</header>
+
+<!-- HERO -->
+<section class="hero-top">
+ 
+  <h1>Cyber Cafe On A Call</h1>
+  <p>"Simplifying Government Services, Empowering Citizens!"</p>
+</section>
+
+<div class="perforation on-paper"></div>
+
+<!-- CTA -->
+<section class="cta">
+  <h2>Need to speak with our expert?</h2>
+  <a href="ContactUs.html" class="btn">Schedule a Call</a>
+</section>
+
+<!-- SERVICES -->
+<section class="services">
+  <div class="services-header">
+    <span class="services-eyebrow">What we handle</span>
+    <h2>A Comprehensive Service Solution</h2>
+  </div>
+
+  <div class="service-container">
+    <div class="service-card">
+      <div class="img-wrap">
+        <span class="index-tag">SRV.01</span>
+        <img src="https://thepassportxpress.com/wp-content/uploads/2024/04/two-passports-on-a-map.jpg" alt="Passports on a map">
+      </div>
+      <h3>Passport</h3>
+    </div>
+
+    <div class="service-card">
+      <div class="img-wrap">
+        <span class="index-tag">SRV.02</span>
+        <img src="https://images.cnbctv18.com/uploads/2024/07/itr-return-2024-07-0ce59c18cb4673782a56f5deac2a64d0.jpg" alt="Income tax return filing">
+      </div>
+      <h3>ITR Filing</h3>
+    </div>
+
+    <div class="service-card">
+      <div class="img-wrap">
+        <span class="index-tag">SRV.03</span>
+        <img src="https://thumbs.dreamstime.com/b/sepia-vintage-retro-style-wedding-diamond-engagement-rings-marriage-certificate-closeup-macro-44899065.jpg" alt="Marriage certificate">
+      </div>
+      <h3>Marriage Registration</h3>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<section class="footer-hero">
+  <div class="footer-content">
+    
+    <p>Cyber Cafe On A Call is your one-stop destination for all your government to citizen-centric services. We provide hassle-free solutions for passport application, income tax return filing, driving license application, and many more. With our experienced professionals and convenient services, we aim to make your interaction with government services smooth and efficient.</p>
+
+    <p class="quote">"Don't let bureaucracy stand between you and accessing government services."</p>
+
+    <hr class="full-width-line">
+
+    <h2 class="contact-title">Looking Forward to Connecting with You!</h2>
+    <p class="contact-numbers">+91-7349063236 &nbsp;·&nbsp; +91-7761943236</p>
+
+    <div class="social-icons">
+      <a href="#" aria-label="WhatsApp"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/whatsapp.svg"></a>
+      <a href="#" aria-label="Instagram"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg"></a>
+      <a href="#" aria-label="Facebook"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/facebook.svg"></a>
+      <a href="#" aria-label="Google"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/google.svg"></a>
+      <a href="#" aria-label="Email"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/gmail.svg"></a>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

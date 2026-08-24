@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* Base Container Setup */
+.gantt-container {
+  display: grid;
+  /* 6 equal columns representing 6 months */
+  grid-template-columns: repeat(6, 1fr); 
+  grid-gap: 15px 0;
+  padding: 20px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow-x: auto;
+}
+
+/* Timeline Column Headers */
+.gantt-header {
+  grid-row: 1;
+  text-align: center;
+  font-weight: bold;
+  padding: 10px 0;
+  color: #555555;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+/* Common Task Bar Styling */
+.gantt-task {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  border-radius: 6px;
+  padding-left: 15px;
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 14px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease;
+}
+
+.gantt-task:hover {
+  transform: scale(1.01);
+  cursor: pointer;
+}
+
+/* Theme Colors for Different Tasks */
+.task-blue {
+  background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.task-green {
+  background: linear-gradient(90deg, #43e97b 0%, #38f9d7 100%);
+}
+
+.task-orange {
+  background: linear-gradient(90deg, #fa709a 0%, #fee140 100%);
+}
+
+.task-purple {
+  background: linear-gradient(90deg, #b1f 0%, #f6d 100%);
+}
+
+    </style>
+</head>
+<body>
+    <div class="gantt-container">
+  <!-- Timeline Headers (Months Q1-Q2) -->
+  <div class="gantt-header font-month">Jan</div>
+  <div class="gantt-header font-month">Feb</div>
+  <div class="gantt-header font-month">Mar</div>
+  <div class="gantt-header font-month">Apr</div>
+  <div class="gantt-header font-month">May</div>
+  <div class="gantt-header font-month">Jun</div>
+
+  <!-- Task Bars -->
+  <!-- Example: Task 1 spans from Month 1 (Jan) to Month 3 (Mar) -->
+  <div class="gantt-task task-blue" style="grid-column: 1 / span 3; grid-row: 2;">
+    <span>Project Planning</span>
+  </div>
+
+  <!-- Example: Task 2 spans from Month 2 (Feb) to Month 5 (May) -->
+  <div class="gantt-task task-green" style="grid-column: 2 / span 4; grid-row: 3;">
+    <span>Research & Design</span>
+  </div>
+
+  <!-- Example: Task 3 spans from Month 4 (Apr) to Month 6 (Jun) -->
+  <div class="gantt-task task-orange" style="grid-column: 4 / span 3; grid-row: 4;">
+    <span>Core Development</span>
+  </div>
+
+  <!-- Example: Task 4 spans from Month 5 (May) to Month 6 (Jun) -->
+  <div class="gantt-task task-purple" style="grid-column: 5 / span 2; grid-row: 5;">
+    <span>QA & Testing</span>
+  </div>
+</div>
+
+</body>
+</html>

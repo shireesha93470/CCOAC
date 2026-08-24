@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact - CCOAC</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+<style>
+
+/* ============================================
+   DESIGN TOKENS — civic-ledger / stamped
+   identity, shared across CCOAC pages.
+   ============================================ */
+:root {
+  --ink:        #16233F;
+  --ink-soft:   #3B4A6B;
+  --charcoal:   #2A2A28;
+  --paper:      #F3F1EA;
+  --card:       #FFFFFF;
+  --marigold:   #E2992F;
+  --marigold-dark: #B8791E;
+  --seal:       #A23A2E;
+  --teal:       #0F5C56;
+  --line:       rgba(22,35,63,0.14);
+  --line-soft:  rgba(22,35,63,0.08);
+
+  --font-display: 'Fraunces', serif;
+  --font-body: 'IBM Plex Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--font-body);
+}
+
+body {
+  background: var(--paper);
+  color: var(--charcoal);
+}
+
+a { color: inherit; }
+
+::selection {
+  background: var(--marigold);
+  color: var(--ink);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+
+/* ============================================
+   NAVBAR
+   ============================================ */
+.navbar {
+  position: fixed;
+  width: 100%;
+  z-index: 1000;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 70px;
+
+  background: rgba(243,241,234,0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+
+.logo-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--marigold-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--card);
+  flex-shrink: 0;
+}
+
+.logo-mark img {
+  width: 26px;
+  height: 26px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.navbar ul {
+  display: flex;
+  gap: 34px;
+  list-style: none;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  padding-bottom: 4px;
+  border-bottom: 1.5px solid transparent;
+  transition: 0.25s;
+}
+
+.navbar a:hover {
+  color: var(--ink);
+  border-bottom-color: var(--marigold);
+}
+
+/* ============================================
+   HERO
+   ============================================ */
+.hero {
+  position: relative;
+  min-height: 300px;
+  background: var(--ink);
+  background-image:
+    linear-gradient(180deg, rgba(22,35,63,0.0) 0%, rgba(22,35,63,0.55) 100%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 34px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 34px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #F3F1EA;
+  padding: 118px 20px 60px;
+  overflow: hidden;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--marigold);
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+/* ============================================
+   INFO LEDGER
+   replaces the stacked divider/strip rows with
+   a single scannable table-like block
+   ============================================ */
+.info-ledger {
+  max-width: 720px;
+  margin: 50px auto 60px;
+  padding: 0 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-row .label {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--teal);
+  white-space: nowrap;
+}
+
+.info-row .value {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink);
+  text-align: right;
+}
+
+/* ============================================
+   PERFORATION SEAM
+   ============================================ */
+.perforation {
+  height: 22px;
+  width: 100%;
+}
+
+.perforation.on-paper {
+  background: var(--paper);
+  background-image: radial-gradient(circle, var(--ink) 0 5px, transparent 5.5px);
+  background-size: 26px 26px;
+  background-position: center;
+  background-repeat: repeat-x;
+  opacity: 0.9;
+}
+
+/* ============================================
+   FORM SECTION
+   ============================================ */
+.form-heading {
+  text-align: center;
+  padding: 10px 20px 6px;
+}
+
+.form-eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 12px;
+}
+
+.form-heading h2 {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.form-note {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  padding: 0 20px;
+}
+
+.form-section {
+  padding: 20px 20px 70px;
+  display: flex;
+  justify-content: center;
+}
+
+.enquiry-form {
+  width: 100%;
+  max-width: 600px;
+  background: var(--card);
+  padding: 36px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--marigold);
+}
+
+.form-group {
+  margin-bottom: 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.form-group input,
+.form-group textarea {
+  padding: 12px 14px;
+  border-radius: 2px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 14px;
+  font-family: var(--font-body);
+  color: var(--ink);
+  transition: 0.25s;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: rgba(59,74,107,0.5);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--marigold);
+  outline: none;
+  background: var(--card);
+}
+
+.enquiry-form button {
+  width: 100%;
+  padding: 15px;
+  background: var(--marigold);
+  color: var(--ink);
+  border: none;
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.enquiry-form button:hover {
+  background: var(--marigold-dark);
+  color: #F3F1EA;
+}
+
+.form-status {
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--teal);
+  text-align: center;
+  min-height: 16px;
+}
+
+/* ============================================
+   VISIT US / MAP
+   ============================================ */
+.section {
+  padding: 20px 20px 80px;
+  background: var(--card);
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  gap: 28px;
+  align-items: stretch;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.left, .right {
+  flex: 1 1 45%;
+  border: 1px solid var(--line);
+  padding: 8px;
+  background: var(--paper);
+}
+
+.left img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(12%);
+}
+
+.right iframe {
+  width: 100%;
+  height: 380px;
+  border: none;
+  display: block;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer-hero {
+  background: var(--ink);
+  color: #F3F1EA;
+  padding: 70px 20px 60px;
+  text-align: center;
+}
+
+.contact-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  color: #F3F1EA;
+}
+
+.contact-numbers {
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.03em;
+  color: rgba(243,241,234,0.8);
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.social-icons a {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(243,241,234,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.25s;
+}
+
+.social-icons a:hover {
+  border-color: var(--marigold);
+  background: rgba(226,153,47,0.1);
+}
+
+.social-icons a img {
+  width: 18px;
+  filter: brightness(0) invert(1);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 900px) {
+  .navbar { padding: 14px 24px; }
+  .navbar ul { gap: 18px; }
+}
+
+@media (max-width: 768px) {
+  .navbar ul { gap: 12px; }
+  .navbar a { font-size: 10.5px; }
+
+  .hero h1 { font-size: 38px; }
+
+  .info-row { flex-direction: column; gap: 4px; }
+  .info-row .value { text-align: left; }
+
+  .enquiry-form { padding: 26px; }
+
+  .container { flex-direction: column; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="logo">
+    <span class="logo-mark"><img src="Logo.jpeg" alt="CCOAC logo"></span>
+    CCOAC
+  </div>
+
+  <ul>
+    <li><a href="Home_Page.html">Home</a></li>
+    <li><a href="About_Us.html">About</a></li>
+    <li><a href="Services.html">Services</a></li>
+    <li><a href="Testimonials.html">Testimonials</a></li>
+    <li><a href="ContactUs.html">Contact</a></li>
+  </ul>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="hero-eyebrow">Get in touch</span>
+  <h1>Contact Us</h1>
+</section>
+
+<!-- INFO LEDGER -->
+<section class="info-ledger">
+  <div class="info-row">
+    <span class="label">Call Us</span>
+    <span class="value">+91-7349063236, +91-7761943236</span>
+  </div>
+  <div class="info-row">
+    <span class="label">Hours</span>
+    <span class="value">Monday to Sunday · 7:30 AM – 11:00 PM</span>
+  </div>
+  <div class="info-row">
+    <span class="label">Locations</span>
+    <span class="value">New Delhi 110092 &nbsp;·&nbsp; Bengaluru 560004</span>
+  </div>
+</section>
+
+<div class="perforation on-paper"></div>
+
+<!-- FORM -->
+<div class="form-heading">
+  <span class="form-eyebrow">Send an enquiry</span>
+  <h2>Tell Us What You Need</h2>
+</div>
+
+<section class="form-section">
+  <form class="enquiry-form" id="enquiryForm">
+
+    <div class="form-group">
+      <label for="fullName">Full Name</label>
+      <input type="text" id="fullName" name="fullName" placeholder="Enter your name" required>
+    </div>
+
+    <div class="form-group">
+      <label for="emailAddress">Email Address</label>
+      <input type="email" id="emailAddress" name="emailAddress" placeholder="Enter your email" required>
+    </div>
+
+    <div class="form-group">
+      <label for="whatsappNumber">WhatsApp Number</label>
+      <input type="tel" id="whatsappNumber" name="whatsappNumber" placeholder="Enter your number" required>
+    </div>
+
+    <div class="form-group">
+      <label for="serviceDescription">Description of Service Needed</label>
+      <textarea id="serviceDescription" name="serviceDescription" rows="4" placeholder="Describe your requirement..." required></textarea>
+    </div>
+
+    <button type="submit">Submit Enquiry</button>
+    <p class="form-status" id="formStatus"></p>
+
+  </form>
+</section>
+
+<!-- VISIT US -->
+<div class="form-heading">
+  <span class="form-eyebrow">Find us</span>
+  <h2>Visit Us</h2>
+</div>
+
+<section class="section">
+  <div class="container">
+
+    <!-- LEFT IMAGE -->
+    <div class="left">
+      <img src="https://lh3.googleusercontent.com/sitesv/AG8ngQWF09qmscJvezHdQQOyBwA5_6atHCGDUeEzchkt237Dz-BZSPLQB3s9oJQVHqqn6ZM8AKaEbQGQ5IP9VqdTHwjq0bez2XJyfVwhqxCgavHzbbPAl_D96Y2A2omfgSaAoyF76c46DCg4gYVsM3r8PlRYvTGtlofxu-f0j1lUnorPWzhK1rZxRV5V19tHwY9olEv8f67SQDQGWprePk6YPXj8ZDIu0n_EAW7yYH7Buq0=w1280" alt="CCOAC shop front">
+    </div>
+
+    <!-- RIGHT GOOGLE MAP -->
+    <div class="right">
+      <iframe
+        src="https://www.google.com/maps?q=Shakarpur+Extension,+Shakarpur,+Delhi,+110092&output=embed"
+        width="100%"
+        height="380"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy">
+      </iframe>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<section class="footer-hero">
+  <h2 class="contact-title">Looking Forward to Connecting with You!</h2>
+  <p class="contact-numbers">+91-7349063236 &nbsp;·&nbsp; +91-7761943236</p>
+
+  <div class="social-icons">
+    <a href="#" aria-label="WhatsApp"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/whatsapp.svg"></a>
+    <a href="#" aria-label="Instagram"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg"></a>
+    <a href="#" aria-label="Facebook"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/facebook.svg"></a>
+    <a href="#" aria-label="Google"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/google.svg"></a>
+    <a href="#" aria-label="Email"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/gmail.svg"></a>
+  </div>
+</section>
+
+<script>
+/* ============================================
+   ENQUIRY FORM -> EMAIL
+   Static sites can't send email straight to an
+   inbox on their own — there's no server here.
+   This builds a pre-filled email (to the address
+   below) and opens it in the visitor's own mail
+   app, so they just have to hit Send.
+   ============================================ */
+const RECIPIENT_EMAIL = "shireeshareddy.b2002@gmail.com";
+
+const enquiryForm = document.getElementById("enquiryForm");
+const formStatus = document.getElementById("formStatus");
+
+enquiryForm.addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  const name = document.getElementById("fullName").value.trim();
+  const email = document.getElementById("emailAddress").value.trim();
+  const whatsapp = document.getElementById("whatsappNumber").value.trim();
+  const description = document.getElementById("serviceDescription").value.trim();
+
+  const subject = `New Enquiry from ${name || "Website Visitor"}`;
+  const body =
+    `Name: ${name}\n` +
+    `Email: ${email}\n` +
+    `WhatsApp Number: ${whatsapp}\n\n` +
+    `Service Needed:\n${description}`;
+
+  const mailtoLink =
+    `mailto:${RECIPIENT_EMAIL}` +
+    `?subject=${encodeURIComponent(subject)}` +
+    `&body=${encodeURIComponent(body)}`;
+
+  window.location.href = mailtoLink;
+
+  formStatus.textContent = "Opening your email app — just hit send to complete your enquiry.";
+});
+</script>
+
+</body>
+</html>

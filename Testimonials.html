@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Testimonials - CCOAC</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+<style>
+
+/* ============================================
+   DESIGN TOKENS — civic-ledger / stamped
+   identity, shared across CCOAC pages.
+   ============================================ */
+:root {
+  --ink:        #16233F;
+  --ink-soft:   #3B4A6B;
+  --charcoal:   #2A2A28;
+  --paper:      #F3F1EA;
+  --card:       #FFFFFF;
+  --marigold:   #E2992F;
+  --marigold-dark: #B8791E;
+  --seal:       #A23A2E;
+  --teal:       #0F5C56;
+  --line:       rgba(22,35,63,0.14);
+  --line-soft:  rgba(22,35,63,0.08);
+
+  --font-display: 'Fraunces', serif;
+  --font-body: 'IBM Plex Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--font-body);
+}
+
+body {
+  background: var(--paper);
+  color: var(--charcoal);
+}
+
+a { color: inherit; }
+
+::selection {
+  background: var(--marigold);
+  color: var(--ink);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+
+/* ============================================
+   NAVBAR
+   ============================================ */
+.navbar {
+  position: fixed;
+  width: 100%;
+  z-index: 1000;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 70px;
+
+  background: rgba(243,241,234,0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+
+.logo-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--marigold-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--card);
+  flex-shrink: 0;
+}
+
+.logo-mark img {
+  width: 26px;
+  height: 26px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.navbar ul {
+  display: flex;
+  gap: 34px;
+  list-style: none;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  padding-bottom: 4px;
+  border-bottom: 1.5px solid transparent;
+  transition: 0.25s;
+}
+
+.navbar a:hover {
+  color: var(--ink);
+  border-bottom-color: var(--marigold);
+}
+
+/* ============================================
+   HERO
+   ============================================ */
+.hero {
+  position: relative;
+  min-height: 300px;
+  background: var(--ink);
+  background-image:
+    linear-gradient(180deg, rgba(22,35,63,0.0) 0%, rgba(22,35,63,0.55) 100%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 34px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 34px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #F3F1EA;
+  padding: 118px 20px 60px;
+  overflow: hidden;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--marigold);
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: 52px;
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.hero-stamp {
+  position: absolute;
+  top: 34px;
+  right: 60px;
+  width: 88px;
+  height: 88px;
+  border: 1.5px dashed rgba(226,153,47,0.65);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-9deg);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--marigold);
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* ============================================
+   PERFORATION SEAM
+   ============================================ */
+.perforation {
+  height: 22px;
+  width: 100%;
+}
+
+.perforation.on-paper {
+  background: var(--paper);
+  background-image: radial-gradient(circle, var(--ink) 0 5px, transparent 5.5px);
+  background-size: 26px 26px;
+  background-position: center;
+  background-repeat: repeat-x;
+  opacity: 0.9;
+}
+
+/* ============================================
+   SECTION TITLES
+   ============================================ */
+.title, .gallery-title {
+  text-align: center;
+  padding: 50px 20px 6px;
+}
+
+.title-eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 12px;
+}
+
+.title h2, .gallery-title h2 {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ============================================
+   TESTIMONIALS
+   ============================================ */
+.testimonials {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  padding: 40px 40px 60px;
+  flex-wrap: wrap;
+}
+
+.card {
+  width: 300px;
+  background: var(--card);
+  padding: 28px 26px 24px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--marigold);
+  text-align: left;
+  line-height: 1.75;
+  transition: 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: var(--marigold);
+  border-top-color: var(--marigold);
+}
+
+.card .quote-mark {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 600;
+  color: var(--marigold);
+  line-height: 0.5;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 14.5px;
+  color: var(--ink-soft);
+}
+
+.card h4 {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-soft);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* ============================================
+   GALLERY
+   ============================================ */
+.gallery-wrapper {
+  padding: 20px 0 70px;
+  background: var(--card);
+}
+
+.gallery-row {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  margin: 0 auto 22px;
+  max-width: 1100px;
+  flex-wrap: wrap;
+  padding: 0 20px;
+}
+
+.gallery-item {
+  border: 1px solid var(--line);
+  padding: 6px;
+  background: var(--paper);
+  transition: 0.25s;
+}
+
+.gallery-item:hover {
+  border-color: var(--marigold);
+}
+
+.gallery-item img {
+  width: 320px;
+  max-width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(12%);
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer-hero {
+  background: var(--ink);
+  color: #F3F1EA;
+  padding: 70px 20px 60px;
+  text-align: center;
+}
+
+.footer-seal {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--marigold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--marigold);
+  text-align: center;
+  line-height: 1.4;
+}
+
+.contact-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  color: #F3F1EA;
+}
+
+.contact-numbers {
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.03em;
+  color: rgba(243,241,234,0.8);
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.social-icons a {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(243,241,234,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.25s;
+}
+
+.social-icons a:hover {
+  border-color: var(--marigold);
+  background: rgba(226,153,47,0.1);
+}
+
+.social-icons a img {
+  width: 18px;
+  filter: brightness(0) invert(1);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 900px) {
+  .navbar { padding: 14px 24px; }
+  .navbar ul { gap: 18px; }
+  .hero-stamp { display: none; }
+}
+
+@media (max-width: 768px) {
+  .navbar ul { gap: 12px; }
+  .navbar a { font-size: 10.5px; }
+
+  .hero h1 { font-size: 36px; }
+
+  .gallery-item img { width: 100%; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+  <div class="logo">
+    <span class="logo-mark"><img src="Logo.jpeg" alt="CCOAC logo"></span>
+    CCOAC
+  </div>
+
+  <ul>
+    <li><a href="Home_Page.html">Home</a></li>
+    <li><a href="About_Us.html">About</a></li>
+    <li><a href="Services.html">Services</a></li>
+    <li><a href="Testimonials.html">Testimonials</a></li>
+    <li><a href="ContactUs.html">Contact</a></li>
+  </ul>
+</header>
+
+<section class="hero">
+  
+  <h1>Gallery &amp; Testimonials</h1>
+</section>
+
+<section class="title">
+  <span class="title-eyebrow">In their words</span>
+  <h2>Testimonials</h2>
+</section>
+
+<section class="testimonials">
+  <div class="card">
+    <span class="quote-mark">&ldquo;</span>
+    <p>Applying for my passport was a breeze! The service was fast, and the support team guided me step by step over the phone. Highly recommend!</p>
+    <h4>Nikhil</h4>
+  </div>
+
+  <div class="card">
+    <span class="quote-mark">&ldquo;</span>
+    <p>Excellent service for ITR filing. Simple, transparent, and reliable.</p>
+    <h4>Pratik</h4>
+  </div>
+
+  <div class="card">
+    <span class="quote-mark">&ldquo;</span>
+    <p>The online assistance for any government services is outstanding. I got my work done without leaving my home. Excellent service, worth every penny!</p>
+    <h4>Aashi</h4>
+  </div>
+</section>
+
+<div class="perforation on-paper"></div>
+
+<section class="gallery-title">
+  <span class="title-eyebrow">On record</span>
+  <h2>Our Gallery</h2>
+</section>
+
+<section class="gallery-wrapper">
+
+  <div class="gallery-row">
+    <div class="gallery-item">
+      <img src="https://thepassportxpress.com/wp-content/uploads/2024/04/two-passports-on-a-map.jpg" alt="Passports on a map">
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.cnbctv18.com/uploads/2024/07/itr-return-2024-07-0ce59c18cb4673782a56f5deac2a64d0.jpg" alt="Income tax return filing">
+    </div>
+  </div>
+
+  <div class="gallery-row">
+    <div class="gallery-item">
+      <img src="https://img.freepik.com/free-vector/travel-abroad-template_23-2148671137.jpg" alt="Travel abroad illustration">
+    </div>
+    <div class="gallery-item">
+      <img src="https://wpblogassets.paytm.com/paytmblog/uploads/2024/01/Blog_Generic_Passport-Application-Fees-in-India-800x500.jpg" alt="Passport application fees">
+    </div>
+    <div class="gallery-item">
+      <img src="https://img.freepik.com/free-psd/explore-world-travel-agency-social-media-post-template_505751-5712.jpg" alt="Travel agency template">
+    </div>
+  </div>
+
+  <div class="gallery-row">
+    <div class="gallery-item">
+      <img src="https://mybillbook.in/blog/wp-content/uploads/2024/02/pan-card.webp" alt="PAN card">
+    </div>
+    <div class="gallery-item">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/3/35/Driving_License_issued_by_the_Transport_department_of_Karnataka_State.jpg" alt="Driving license">
+    </div>
+  </div>
+
+</section>
+
+<section class="footer-hero">
+  
+  <h2 class="contact-title">Looking Forward to Connecting with You!</h2>
+  <p class="contact-numbers">+91-7349063236 &nbsp;·&nbsp; +91-7761943236</p>
+
+  <div class="social-icons">
+    <a href="#" aria-label="WhatsApp"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/whatsapp.svg"></a>
+    <a href="#" aria-label="Instagram"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg"></a>
+    <a href="#" aria-label="Facebook"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/facebook.svg"></a>
+    <a href="#" aria-label="Google"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/google.svg"></a>
+    <a href="#" aria-label="Email"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/gmail.svg"></a>
+  </div>
+</section>
+
+</body>
+</html>
